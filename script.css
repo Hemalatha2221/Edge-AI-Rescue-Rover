@@ -1,0 +1,707 @@
+/* ==================================================
+   RESQ-AI RESCUE ROVER DASHBOARD
+   Complete Dashboard Styling
+================================================== */
+
+
+/* ==================================================
+   GLOBAL SETTINGS
+================================================== */
+
+:root {
+    --background: #0b1120;
+    --panel: #151f32;
+    --panel-light: #1c2940;
+    --border: #293952;
+
+    --primary: #29b6f6;
+    --secondary: #26a69a;
+    --success: #4caf50;
+    --warning: #ffa726;
+    --danger: #ef5350;
+
+    --text: #f1f5f9;
+    --muted: #9eafc5;
+
+    --radius: 14px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.dashboard-container {
+    width: 94%;
+    max-width: 1500px;
+    margin: auto;
+    padding: 25px 0;
+}
+
+
+/* ==================================================
+   HEADER
+================================================== */
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    padding: 28px;
+    margin-bottom: 30px;
+}
+
+.dashboard-header h1 {
+    font-size: 34px;
+    letter-spacing: 2px;
+    color: var(--primary);
+}
+
+.dashboard-header p {
+    font-size: 17px;
+    font-weight: bold;
+    margin-top: 4px;
+}
+
+.dashboard-header span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background: rgba(76, 175, 80, 0.12);
+    color: #81c784;
+
+    border: 1px solid rgba(76, 175, 80, 0.3);
+    border-radius: 25px;
+
+    padding: 9px 16px;
+    font-size: 13px;
+}
+
+.status-indicator {
+    width: 9px;
+    height: 9px;
+
+    background: var(--success);
+    border-radius: 50%;
+
+    box-shadow: 0 0 10px var(--success);
+}
+
+
+/* ==================================================
+   DASHBOARD SECTIONS
+================================================== */
+
+.dashboard-section {
+    margin-bottom: 35px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.section-number {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-width: 45px;
+    height: 45px;
+
+    border-radius: 12px;
+    background: rgba(41, 182, 246, 0.12);
+
+    color: var(--primary);
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+    margin-bottom: 2px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* ==================================================
+   DASHBOARD CARDS
+================================================== */
+
+.cards-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(210px, 1fr));
+
+    gap: 18px;
+}
+
+.dashboard-card {
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    padding: 22px;
+
+    min-height: 145px;
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+}
+
+.dashboard-card h3 {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.card-value {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 5px;
+
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--primary);
+
+    overflow-wrap: anywhere;
+}
+
+.card-value small {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.dashboard-card p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+
+/* ==================================================
+   GSM COMMUNICATION
+================================================== */
+
+#gsmModemStatus {
+    color: var(--success);
+}
+
+#gsmSimStatus {
+    color: var(--primary);
+}
+
+#gsmNetworkStatus {
+    color: var(--secondary);
+}
+
+#gsmSignalStrength {
+    color: var(--warning);
+}
+
+#gsmSmsStatus {
+    color: var(--success);
+}
+
+#gsmUpdatedAt {
+    font-size: 15px;
+    color: var(--muted);
+}
+
+
+/* ==================================================
+   LOCATION MONITORING
+================================================== */
+
+.location-panel {
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    padding: 25px;
+    margin-top: 20px;
+}
+
+.location-panel h3 {
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.location-panel p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.location-panel strong {
+    color: var(--text);
+}
+
+
+/* ==================================================
+   RELATIVE LOCATION GRID
+================================================== */
+
+.location-placeholder {
+    width: 100%;
+    max-width: 650px;
+
+    margin: auto;
+
+    border-radius: 12px;
+    overflow: hidden;
+
+    border: 1px solid var(--border);
+
+    background: #101b2d;
+}
+
+.location-grid {
+    position: relative;
+
+    width: 100%;
+    height: 350px;
+
+    background-color: #101b2d;
+
+    background-image:
+        linear-gradient(
+            rgba(41, 182, 246, 0.12) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(41, 182, 246, 0.12) 1px,
+            transparent 1px
+        );
+
+    background-size: 40px 40px;
+}
+
+.location-grid::before {
+    content: "";
+
+    position: absolute;
+
+    width: 1px;
+    height: 100%;
+
+    left: 50%;
+    top: 0;
+
+    background: rgba(41, 182, 246, 0.4);
+}
+
+.location-grid::after {
+    content: "";
+
+    position: absolute;
+
+    height: 1px;
+    width: 100%;
+
+    left: 0;
+    top: 50%;
+
+    background: rgba(41, 182, 246, 0.4);
+}
+
+.origin-label {
+    position: absolute;
+
+    left: 10px;
+    bottom: 10px;
+
+    z-index: 2;
+
+    font-size: 11px;
+    color: var(--muted);
+
+    background: rgba(11, 17, 32, 0.8);
+
+    padding: 5px 9px;
+    border-radius: 5px;
+}
+
+.rover-marker {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 3;
+
+    font-size: 30px;
+    color: var(--warning);
+
+    text-shadow: 0 0 12px rgba(255, 167, 38, 0.7);
+
+    transition:
+        left 0.5s ease,
+        top 0.5s ease,
+        transform 0.5s ease;
+}
+
+.location-disclaimer {
+    background: rgba(255, 167, 38, 0.09);
+
+    border-left: 3px solid var(--warning);
+
+    padding: 12px;
+    margin-top: 18px;
+
+    border-radius: 5px;
+
+    color: #ffcc80 !important;
+    font-size: 12px !important;
+}
+
+
+/* ==================================================
+   EDGE AI DETECTION
+================================================== */
+
+#mobileCount {
+    color: var(--primary);
+}
+
+#immobileCount {
+    color: #ab47bc;
+}
+
+#injuredCount {
+    color: var(--danger);
+}
+
+#debrisCount {
+    color: var(--warning);
+}
+
+#imageCount {
+    color: var(--secondary);
+}
+
+
+/* ==================================================
+   CAMERA IMAGE GALLERY
+================================================== */
+
+.image-gallery {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+
+    gap: 18px;
+}
+
+.gallery-item {
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    padding: 12px;
+
+    overflow: hidden;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 180px;
+
+    object-fit: contain;
+
+    background: #080d18;
+
+    border-radius: 8px;
+}
+
+.gallery-item p {
+    font-size: 12px;
+    color: var(--muted);
+
+    margin-top: 10px;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==================================================
+   CHARTS
+================================================== */
+
+.charts-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(300px, 1fr));
+
+    gap: 20px;
+}
+
+.chart-card {
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    padding: 20px;
+
+    min-width: 0;
+}
+
+.chart-card h3 {
+    font-size: 15px;
+    margin-bottom: 18px;
+    color: var(--muted);
+}
+
+.chart-card canvas {
+    width: 100% !important;
+    max-height: 260px;
+}
+
+
+/* ==================================================
+   TABLES
+================================================== */
+
+.table-container {
+    width: 100%;
+
+    overflow-x: auto;
+
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+table {
+    width: 100%;
+
+    min-width: 650px;
+
+    border-collapse: collapse;
+}
+
+thead {
+    background: var(--panel-light);
+}
+
+th,
+td {
+    text-align: left;
+
+    padding: 14px 16px;
+
+    border-bottom: 1px solid var(--border);
+
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+th {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+td {
+    color: var(--muted);
+}
+
+tbody tr:hover {
+    background: rgba(41, 182, 246, 0.05);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* ==================================================
+   REPORT DOWNLOAD BUTTONS
+================================================== */
+
+.report-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.report-button {
+    display: inline-block;
+
+    padding: 12px 20px;
+
+    background: rgba(41, 182, 246, 0.12);
+
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+
+    color: var(--primary);
+
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.report-button:hover {
+    background: var(--primary);
+    color: #08111e;
+}
+
+
+/* ==================================================
+   FOOTER
+================================================== */
+
+.dashboard-footer {
+    text-align: center;
+
+    padding: 25px 10px;
+    margin-top: 35px;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.dashboard-footer p + p {
+    margin-top: 5px;
+}
+
+
+/* ==================================================
+   RESPONSIVE DESIGN
+================================================== */
+
+@media (max-width: 768px) {
+
+    .dashboard-container {
+        width: 94%;
+        padding-top: 15px;
+    }
+
+    .dashboard-header {
+        padding: 20px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 27px;
+    }
+
+    .section-heading h2 {
+        font-size: 18px;
+    }
+
+    .cards-grid {
+        grid-template-columns:
+            repeat(auto-fit, minmax(145px, 1fr));
+
+        gap: 12px;
+    }
+
+    .dashboard-card {
+        padding: 16px;
+        min-height: 130px;
+    }
+
+    .card-value {
+        font-size: 23px;
+    }
+
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .location-grid {
+        height: 280px;
+    }
+
+    .report-buttons {
+        flex-direction: column;
+    }
+
+    .report-button {
+        text-align: center;
+    }
+}
+
+
+@media (max-width: 420px) {
+
+    .cards-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .dashboard-card h3 {
+        font-size: 12px;
+    }
+
+    .card-value {
+        font-size: 20px;
+    }
+
+    .location-grid {
+        height: 230px;
+    }
+
+    .section-number {
+        min-width: 38px;
+        height: 38px;
+        font-size: 14px;
+    }
+}
+
+
+/* ==================================================
+   END OF RESQ-AI DASHBOARD CSS
+================================================== */
