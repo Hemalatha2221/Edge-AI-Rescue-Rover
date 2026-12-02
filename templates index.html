@@ -1,0 +1,331 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RESQ-AI | Autonomous Rescue Rover</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='script.js') }}" defer></script>
+
+</head><body>
+<div class="dashboard-container"><header class="dashboard-header">
+    <div>
+        <h1>RESQ-AI</h1>
+        <p>Edge-AI Powered Autonomous Rescue Rover</p>
+        <span>Disaster Management and Victim Detection System</span>
+    </div>
+    <div class="system-status">
+        <span class="status-indicator"></span>
+        <span>Dashboard Active</span>
+    </div>
+</header>
+
+<section class="dashboard-section">
+    <div class="section-heading">
+        <span class="section-number">01</span>
+        <div>
+            <h2>Sensor Monitoring</h2>
+            <p>Live environmental and motion measurements</p>
+        </div>
+    </div>
+
+    <div class="cards-grid">
+        <div class="dashboard-card">
+            <h3>Temperature</h3>
+            <div class="card-value"><span id="temperature">--</span><small>°C</small></div>
+            <p>DHT11 Sensor</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Humidity</h3>
+            <div class="card-value"><span id="humidity">--</span><small>%</small></div>
+            <p>DHT11 Sensor</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Gas Level</h3>
+            <div class="card-value"><span id="gas">--</span><small>ADC</small></div>
+            <p>Gas Sensor</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Obstacle Status</h3>
+            <div class="card-value"><span id="irStatus">Waiting</span></div>
+            <p>IR Sensor</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Roll</h3>
+            <div class="card-value"><span id="roll">--</span><small>°</small></div>
+            <p>MPU6050</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Pitch</h3>
+            <div class="card-value"><span id="pitch">--</span><small>°</small></div>
+            <p>MPU6050</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>IMU Movement Status</h3>
+            <div class="card-value"><span id="imuMovement">Waiting</span></div>
+            <p>MPU6050 Motion Detection</p>
+        </div>
+    </div>
+</section>
+
+<section class="dashboard-section">
+    <div class="section-heading">
+        <span class="section-number">02</span>
+        <div>
+            <h2>GSM Communication Monitoring</h2>
+            <p>SIM800L modem and emergency communication status</p>
+        </div>
+    </div>
+
+    <div class="cards-grid">
+        <div class="dashboard-card">
+            <h3>Modem Status</h3>
+            <div class="card-value"><span id="gsmModemStatus">Waiting</span></div>
+            <p>SIM800L Connection</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>SIM Status</h3>
+            <div class="card-value"><span id="gsmSimStatus">Waiting</span></div>
+            <p>SIM Card Readiness</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Network Status</h3>
+            <div class="card-value"><span id="gsmNetworkStatus">Waiting</span></div>
+            <p>Cellular Network</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Signal Strength</h3>
+            <div class="card-value"><span id="gsmSignalStrength">--</span></div>
+            <p>Network Signal (0–31)</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>SMS Status</h3>
+            <div class="card-value"><span id="gsmSmsStatus">Waiting</span></div>
+            <p>Emergency Message</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Last GSM Update</h3>
+            <div class="card-value"><span id="gsmUpdatedAt">--</span></div>
+            <p>Latest Communication</p>
+        </div>
+    </div>
+</section>
+
+<section class="dashboard-section">
+    <div class="section-heading">
+        <span class="section-number">03</span>
+        <div>
+            <h2>Rover Location Monitoring</h2>
+            <p>Estimated relative position and orientation</p>
+        </div>
+    </div>
+
+    <div class="cards-grid">
+        <div class="dashboard-card">
+            <h3>Location Status</h3>
+            <div class="card-value"><span id="locationStatus">Waiting</span></div>
+            <p>Position Estimation</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>X Position</h3>
+            <div class="card-value"><span id="locationX">--</span><small>m</small></div>
+            <p>Relative X Coordinate</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Y Position</h3>
+            <div class="card-value"><span id="locationY">--</span><small>m</small></div>
+            <p>Relative Y Coordinate</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Orientation</h3>
+            <div class="card-value"><span id="locationOrientation">--</span><small>°</small></div>
+            <p>Rover Direction</p>
+        </div>
+    </div>
+
+    <div class="location-panel">
+        <h3>Relative Rover Position</h3>
+        <div class="location-placeholder">
+            <div class="location-grid">
+                <span class="origin-label">START (0,0)</span>
+                <div class="rover-marker" id="roverMarker">▲</div>
+            </div>
+        </div>
+
+        <p class="location-disclaimer">
+            Illustrative relative-position display only. It does not represent
+            verified GPS coordinates or an accurate indoor map.
+        </p>
+
+        <p><strong>Location Source:</strong> <span id="locationSource">Relative estimation</span></p>
+        <p><strong>Last Updated:</strong> <span id="locationUpdatedAt">--</span></p>
+        <p id="locationMapMessage">Waiting for location data from the rover.</p>
+    </div>
+</section>
+
+<section class="dashboard-section">
+    <div class="section-heading">
+        <span class="section-number">04</span>
+        <div>
+            <h2>Edge AI Victim Detection</h2>
+            <p>YOLO-based victim and debris classification</p>
+        </div>
+    </div>
+
+    <div class="cards-grid">
+        <div class="dashboard-card">
+            <h3>Mobile Person</h3>
+            <div class="card-value"><span id="mobileCount">0</span></div>
+            <p>Detected Mobile Persons</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Immobile Person</h3>
+            <div class="card-value"><span id="immobileCount">0</span></div>
+            <p>Detected Immobile Persons</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Injured Person</h3>
+            <div class="card-value"><span id="injuredCount">0</span></div>
+            <p>Detected Injured Persons</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Object / Debris</h3>
+            <div class="card-value"><span id="debrisCount">0</span></div>
+            <p>Detected Obstacles or Debris</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Images Processed</h3>
+            <div class="card-value"><span id="imageCount">0</span></div>
+            <p>Camera Images</p>
+        </div>
+    </div>
+</section>
+
+<section class="dashboard-section">
+    <div class="section-heading">
+        <span class="section-number">05</span>
+        <div>
+            <h2>Camera Image Gallery</h2>
+            <p>Captured images and AI-annotated results</p>
+        </div>
+    </div>
+    <div id="imageGallery" class="image-gallery">
+        <p>Waiting for camera images...</p>
+    </div>
+</section>
+
+<section class="dashboard-section">
+    <div class="section-heading">
+        <span class="section-number">06</span>
+        <div>
+            <h2>System Analytics</h2>
+            <p>Sensor trends, rover movement and AI detection statistics</p>
+        </div>
+    </div>
+
+    <div class="charts-grid">
+        <div class="chart-card"><h3>Temperature History</h3><canvas id="temperatureChart"></canvas></div>
+        <div class="chart-card"><h3>Humidity History</h3><canvas id="humidityChart"></canvas></div>
+        <div class="chart-card"><h3>Gas Sensor History</h3><canvas id="gasChart"></canvas></div>
+        <div class="chart-card"><h3>Rover Motion Analysis</h3><canvas id="motionChart"></canvas></div>
+        <div class="chart-card"><h3>Victim Detection Distribution</h3><canvas id="detectionChart"></canvas></div>
+    </div>
+</section>
+
+<section class="dashboard-section">
+    <div class="section-heading">
+        <span class="section-number">07</span>
+        <div>
+            <h2>Sensor History</h2>
+            <p>Recorded environmental and motion readings</p>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Timestamp</th>
+                    <th>Temperature</th>
+                    <th>Humidity</th>
+                    <th>Gas</th>
+                    <th>IR Status</th>
+                    <th>Roll</th>
+                    <th>Pitch</th>
+                    <th>IMU Movement</th>
+                </tr>
+            </thead>
+            <tbody id="sensorTable">
+                <tr><td colspan="8">Waiting for sensor data...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="dashboard-section">
+    <div class="section-heading">
+        <span class="section-number">08</span>
+        <div>
+            <h2>AI Detection History</h2>
+            <p>Victim and debris detection records</p>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Timestamp</th>
+                    <th>Detected Class</th>
+                    <th>Confidence</th>
+                    <th>Image</th>
+                </tr>
+            </thead>
+            <tbody id="detectionTable">
+                <tr><td colspan="4">Waiting for detection data...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="dashboard-section">
+    <div class="section-heading">
+        <span class="section-number">09</span>
+        <div>
+            <h2>Reports and Data Export</h2>
+            <p>Download recorded rover information</p>
+        </div>
+    </div>
+
+    <div class="report-buttons">
+        <a href="/download/sensors" class="report-button">Download Sensor CSV</a>
+        <a href="/download/detections" class="report-button">Download Detection CSV</a>
+        <a href="/download/report" class="report-button">Download PDF Report</a>
+    </div>
+</section>
+
+<footer class="dashboard-footer">
+    <p>RESQ-AI | Edge-AI Powered Autonomous Rescue Rover</p>
+    <p>Disaster Management and Victim Prioritization System</p>
+</footer>
+
+</div>
+</body>
+</html>
