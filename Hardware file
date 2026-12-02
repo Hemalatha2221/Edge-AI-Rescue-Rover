@@ -1,0 +1,36 @@
+Hardware Components
+
+This folder contains information about the hardware components used in the Edge-AI Powered Autonomous Rescue Rover for Disaster Management.
+
+Main Controller
+
+- Raspberry Pi 4 Model B
+
+Sensors and Input Devices
+
+- DHT11 Temperature and Humidity Sensor
+- IR Obstacle Sensor
+- Gas Sensor
+- MCP3008 Analog-to-Digital Converter
+- MPU6050 Accelerometer and Gyroscope
+- USB Webcam
+
+Motor Control and Movement
+
+- L298N Motor Driver
+- Four DC Geared Motors
+
+Communication
+
+- SIM800L GSM Module
+
+Power Supply
+
+- Rechargeable Li-ion Batteries
+- Buck Converter
+
+Hardware Integration
+
+The Raspberry Pi acts as the primary controller and interfaces with the sensors, motor driver, camera and GSM module. These components work together to support environmental monitoring, obstacle detection, image acquisition, movement control and communication.
+
+Detailed circuit connections and hardware integration diagrams can be added to this folder as the project documentation is organised.
